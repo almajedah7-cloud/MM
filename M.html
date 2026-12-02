@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الديدان والدوارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--ink:#eef7f2;--t:#1d3b87;--tl:#143a7a;--bg:#0a3526;--card:#0f2557;--ln:#4a74c4;--ok:#7ee0a6;--no:#ff9aa9;--on:#fff;--fill:#7ee0a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'Readex Pro',Tahoma,sans-serif}
+header{background:var(--t);color:var(--on);padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header b{font-size:1.15rem}nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;max-width:1000px;margin:auto}
+nav a{padding:5px 16px;border:1px solid var(--ln);border-radius:99px;color:var(--ink);text-decoration:none;background:var(--card)}
+nav a.on{background:var(--t);color:var(--on);font-weight:600;border-color:var(--fill)}
+main{max-width:1000px;margin:auto;padding:8px 16px 48px}section{display:none}section.on{display:block}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.3;margin:8px 0}.m{opacity:.75}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:12px 0}
+.btn,input{font:inherit;border-radius:10px;padding:8px 18px;border:2px solid var(--t)}
+.btn{background:var(--t);color:var(--on);cursor:pointer;font-weight:600}input{background:var(--card);color:var(--ink);width:min(100%,320px)}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.bar{height:18px;background:var(--tl);border-radius:99px;overflow:hidden;border:1px solid var(--ln)}.bar i{display:block;height:100%;background:var(--fill);transition:width .4s}
+.lab{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}#cv{width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--tl);border:1px solid var(--ln);touch-action:none;cursor:grab;overflow:hidden}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{font:inherit;padding:6px 14px;border-radius:10px;border:2px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}.tabs .on{border-color:var(--t);background:var(--tl);font-weight:600}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px;background:var(--card)}th,td{border:1px solid var(--ln);padding:8px 10px;vertical-align:top;text-align:start}th{background:var(--tl)}tbody th{white-space:nowrap}
+fieldset{border:1px solid var(--ln);border-radius:12px;background:var(--card);margin:0 0 12px}fieldset label{display:block;border:2px solid var(--ln);border-radius:10px;padding:4px 12px;margin:6px 0;cursor:pointer}
+label.ok{background:var(--tl);border-color:var(--ok)}label.no{border-color:var(--no)}.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.cert{border:5px double var(--ln);padding:32px 16px;text-align:center;background:var(--card);margin-top:14px}.cert h2{color:var(--fill);font-size:2rem;margin:0}.cert .w{font-size:1.9rem;font-weight:600;border-bottom:2px solid var(--ln);display:inline-block;min-width:55%}
+@media(max-width:700px){.lab{grid-template-columns:1fr}}
+@media print{@page{size:A4 landscape;margin:12mm}header,nav,.np,section:not(#cert){display:none!important}.cert{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff;color:#10234f}.cert h2{color:#1d3b87}.cert .w{border-color:#1d3b87}}
+</style></head><body>
+<header><b>مختبر الديدان والدوارات</b><span>إعداد المعلمة: ماجدة الزهراني</span></header>
+<nav id="nav"><a href="#home">الرئيسية</a><a href="#lab">المختبر ثلاثي الأبعاد</a><a href="#cmp">المقارنة</a><a href="#quiz">الاختبار</a><a href="#cert">الشهادة</a></nav>
+<main>
+<section id="home"><h1>اكتشفي عالم الديدان والدوارات</h1><p class="m">للصف الأول الثانوي: أدِر نماذج ثلاثية الأبعاد، وقارني بين المجموعات الأربع، واجتازي الاختبار لتنالي الشهادة.</p>
+<div class="card"><label for="nm">اكتبي اسمك:</label><br><input id="nm" placeholder="الاسم"><p class="m">يُحفظ اسمك وتقدمك على هذا الجهاز.</p>
+<h3 id="hi"></h3><div class="bar" role="progressbar" aria-label="نسبة الإنجاز"><i id="pb"></i></div><p id="pp"></p>
+<p class="m">الإنجاز = نماذج المختبر الأربعة + زيارة المقارنة + أفضل نتيجة في الاختبار (من 10).</p></div></section>
+<section id="lab"><h2>المختبر ثلاثي الأبعاد</h2><p class="m">اسحبي النموذج بإصبعك أو الفأرة لتدويره. افتحي كل نموذج لتكتمل المهمة.</p><div class="tabs" id="wt"></div>
+<div class="lab"><div id="cv"></div><div class="card" id="wi"></div></div></section>
+<section id="cmp"><h2>مقارنة بين المجموعات</h2><div class="tw"><table id="tb"></table></div></section>
+<section id="quiz"><h2>اختبري معلوماتك</h2><form id="qf"></form></section>
+<section id="cert"><h2>الشهادة</h2><div id="cb"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const W=[
+{k:'flat',n:'الديدان المفلطحة',c:0x14a89a,
+ r:['الشكل: جسم مفلطح غير مقسم','التغذية: البلاناريا مفترسة، والطفيليات تمتص غذاء العائل','الهضمي: تجويف بفتحة واحدة، والشريطيات بلا جهاز هضمي','الإخراجي: خلايا لهبية','الأمراض: البلهارسيا (المثقوبات) والدودة الشريطية','الوقاية: طهي اللحم جيدًا، غسل الخضار، تجنب المياه الراكدة الملوثة','التنوع: التربيلاريا (حرة)، المثقوبات، الشريطيات']},
+{k:'round',n:'الديدان الأسطوانية',c:0xd98c5f,
+ r:['الشكل: أسطواني غير مقسم، مدبب الطرفين','التغذية: بعضها طفيلي وبعضها حر في التربة','الهضمي: كامل (فم وشرج)','الإخراجي: خلايا وقنوات إخراجية','الأمراض: الإسكارس والأنكلستوما والإبرية والفيلاريا','الوقاية: غسل اليدين والطعام، النظافة، انتعال الحذاء','التنوع: حرة المعيشة وطفيلية']},
+{k:'annelid',n:'الديدان الحلقية',c:0xe0707f,
+ r:['الشكل: جسم مقسم إلى حلقات متتابعة','التغذية: دودة الأرض تتغذى على المواد العضوية، والعلق يمتص الدم','الهضمي: كامل ومتخصص (بلعوم، حوصلة، قانصة، أمعاء)','الإخراجي: نفريديا في أغلب الحلقات','الأمراض: قليلة الأثر، والعلق قد يسبب جروحًا','الوقاية: النظافة وتعقيم الجروح','التنوع: قليلة الأشواك (دودة الأرض)، عديدة الأشواك، العلقيات']},
+{k:'rot',n:'الدوارات',c:0xe3b341,
+ r:['الشكل: مجهرية، في مقدمتها تاج هدبي','التغذية: ترشح الطحالب والبكتيريا بأهداب التاج','الهضمي: كامل مع معدة ماضغة','الإخراجي: خلايا لهبية','الأمراض: لا تسبب أمراضًا للإنسان','الوقاية: لا تحتاج','التنوع: في المياه العذبة والمالحة والتربة الرطبة']}];
+const L=['الشكل','التغذية','الجهاز الهضمي','الجهاز الإخراجي','الأمراض','طرق الوقاية','التنوع والطوائف'];
+const Q=[['أي المجموعات التالية تتميز بأجسام مفلطحة؟',['الديدان الحلقية','الديدان المفلطحة','الدوارات','الديدان الأسطوانية'],1,'الديدان المفلطحة جسمها مسطح غير مقسم.'],
+['ما الشكل العام لجسم الديدان الأسطوانية؟',['مقسم إلى حلقات','مسطح ورقيق','أسطواني غير مقسم','يشبه العجلة'],2,'جسمها أسطواني غير مقسم ومدبب الطرفين.'],
+['ما التركيب الذي يميز الدوارات؟',['التاج الهدبي','الحلقات الجسمية','الجسم المفلطح','الأشواك'],0,'التاج الهدبي تبدو أهدابه كعجلة دوارة.'],
+['أي الكائنات التالية مثال على الديدان الحلقية؟',['البلاناريا','الإسكارس','الروتيفر','دودة الأرض'],3,'دودة الأرض حلقية، والبلاناريا مفلطحة، والإسكارس أسطواني.'],
+['تتميز الديدان الحلقية بأن أجسامها تتكون من حلقات متتابعة.',['صح','خطأ'],0,'التقسيم الحلقي صفتها المميزة.']];
+let s={name:'',seen:{},cmp:0,best:0};try{Object.assign(s,JSON.parse(localStorage.getItem('wl1')||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem('wl1',JSON.stringify(s))}catch(e){}};
+const pct=()=>Math.round((Object.keys(s.seen).length+s.cmp+s.best)/10*100);
+function prog(){$('#nm').value=s.name;$('#hi').textContent=s.name?'الطالبة: '+s.name:'';$('#pb').style.width=pct()+'%';$('#pp').textContent='نسبة إنجازك: '+pct()+'%'}
+$('#nm').oninput=e=>{s.name=e.target.value.trim();sv();prog()};
+$('#tb').innerHTML='<thead><tr><th></th>'+W.map(w=>`<th>${w.n}</th>`).join('')+'</tr></thead><tbody>'+L.map((l,i)=>`<tr><th>${l}</th>`+W.map(w=>`<td>${w.r[i].split(': ')[1]}</td>`).join('')+'</tr>').join('')+'</tbody>';
+/* 3D */
+let sc,cam,rd,grp,cur=0,drag=0,lx=0;
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5},o||{}))}
+function build(i){const g=new THREE.Group(),w=W[i],m=mat(w.c),M=(geo,mt,p,sc)=>{const x=new THREE.Mesh(geo,mt||m);if(p)x.position.set(...p);if(sc)x.scale.set(...sc);g.add(x);return x};
+ if(w.k=='flat'){M(new THREE.SphereGeometry(1,40,20),m,0,[2.4,.22,1.1]);[.5,-.5].forEach(z=>M(new THREE.SphereGeometry(.08,12,8),mat(0x111111),[1.9,.2,z]))}
+ else if(w.k=='round'){for(let j=0;j<30;j++){const t=j/29,r=.38*Math.sin(Math.PI*(.08+.84*t))+.05;M(new THREE.SphereGeometry(r,16,12),m,[(t-.5)*5,Math.sin(t*6)*.35,0])}}
+ else if(w.k=='annelid'){for(let j=0;j<12;j++){const t=j/11;M(new THREE.SphereGeometry(.42,20,14),mat(j==3||j==4?0xf2a0aa:w.c),[(t-.5)*5,Math.sin(t*5)*.25,0],[.55,1,1])}}
+ else{M(new THREE.SphereGeometry(.7,24,16),m,[0,-.2,0],[.8,1.5,.8]);M(new THREE.TorusGeometry(.65,.08,10,28),mat(0xfff0b0),[0,1.25,0]).rotation.x=Math.PI/2;M(new THREE.TorusGeometry(.4,.06,10,24),mat(0xfff0b0),[0,1.4,0]).rotation.x=Math.PI/2;M(new THREE.ConeGeometry(.2,1,12),m,[0,-1.7,0]).rotation.z=Math.PI;g.scale.setScalar(1.1)}
+ return g}
+function show(i){cur=i;s.seen[W[i].k]=1;sv();prog();if(grp)sc.remove(grp);grp=build(i);sc.add(grp);
+ $('#wt').innerHTML=W.map((w,j)=>`<button class="${j==i?'on':''}" data-i="${j}">${w.n}${s.seen[w.k]?' ✓':''}</button>`).join('');
+ $('#wi').innerHTML=`<h3>${W[i].n}</h3><ul>${W[i].r.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+function init(){const el=$('#cv');if(!window.THREE){el.innerHTML='<p style="padding:20px">تعذر تحميل المكتبة ثلاثية الأبعاد. تأكدي من الاتصال بالإنترنت.</p>';return}
+ sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(45,4/3,.1,50);cam.position.set(0,1.5,6.5);cam.lookAt(0,0,0);
+ rd=new THREE.WebGLRenderer({antialias:true,alpha:true});el.appendChild(rd.domElement);
+ sc.add(new THREE.AmbientLight(0xffffff,.7));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(3,5,4);sc.add(d);
+ const rs=()=>{const w=el.clientWidth,h=el.clientHeight;rd.setSize(w,h);rd.setPixelRatio(Math.min(devicePixelRatio,2));cam.aspect=w/h;cam.updateProjectionMatrix()};rs();addEventListener('resize',rs);
+ el.onpointerdown=e=>{drag=1;lx=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointerup=()=>drag=0;
+ el.onpointermove=e=>{if(drag&&grp){grp.rotation.y+=(e.clientX-lx)*.01;lx=e.clientX}};
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function a(){requestAnimationFrame(a);if(grp&&!drag&&!rm)grp.rotation.y+=.004;rd.render(sc,cam)})();}
+$('#wt').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+/* Quiz */
+let ans=[],dn=0,msg='';
+function quiz(){$('#qf').innerHTML=Q.map((q,i)=>`<fieldset><legend>السؤال ${i+1}: ${q[0]}</legend>`+q[1].map((o,j)=>`<label class="${dn?(j==q[2]?'ok':ans[i]==j?'no':''):''}"><input type="radio" name="q${i}" value="${j}" ${ans[i]==j?'checked':''} ${dn?'disabled':''}> ${o}</label>`).join('')+(dn?`<p class="fb ${ans[i]==q[2]?'ok':'no'}">${ans[i]==q[2]?'إجابة صحيحة. ':'إجابة غير صحيحة. '}${q[3]}</p>`:'')+'</fieldset>').join('')+
+ (dn?`<div class="card"><b>نتيجتك: ${Q.filter((q,i)=>ans[i]==q[2]).length} من 5</b> <button class="btn" type="button" id="rt">إعادة المحاولة</button></div>`:'<button class="btn">اعتماد الإجابات</button>')+(msg?`<p class="fb no" role="alert">${msg}</p>`:'')}
+$('#qf').onchange=e=>{const m=/^q(\d)$/.exec(e.target.name);if(m)ans[+m[1]]=+e.target.value};
+$('#qf').onsubmit=e=>{e.preventDefault();const x=Q.map((q,i)=>ans[i]===undefined?i+1:0).filter(Boolean);if(x.length){msg='أجيبي عن السؤال: '+x.join('، ');quiz();return}msg='';dn=1;const n=Q.filter((q,i)=>ans[i]==q[2]).length;if(n>s.best){s.best=n;sv()}prog();quiz()};
+$('#qf').onclick=e=>{if(e.target.id=='rt'){dn=0;ans=[];quiz()}};
+function cert(){$('#cb').innerHTML=s.best<3?'<div class="card">تُفتح الشهادة عند تحقيق 3 من 5 على الأقل في الاختبار. أفضل نتيجة لك: '+s.best+' من 5.</div>':
+ `<div class="np"><button class="btn" onclick="print()">طباعة أو حفظ PDF</button> ${s.name?'':'<span class="fb no">اكتبي اسمك في الصفحة الرئيسية أولًا.</span>'}</div><div class="cert"><h2>شهادة المستكشفة</h2><p>تشهد المعلمة ماجدة الزهراني بأن الطالبة</p><div class="w">${s.name||'………………'}</div><p>أنجزت ${pct()}% من مختبر الديدان والدوارات للصف الأول الثانوي،<br>وحققت ${s.best} من 5 في الاختبار.</p><p class="m">${new Date().toLocaleDateString('ar-SA')}</p></div>`}
+function route(){const h=(location.hash||'#home').slice(1),id=['home','lab','cmp','quiz','cert'].includes(h)?h:'home';
+ document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==id));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));
+ if(id=='cmp'){s.cmp=1;sv();prog()}if(id=='cert')cert();if(id=='lab'&&!sc)init(),show(cur);scrollTo(0,0)}
+addEventListener('hashchange',route);prog();quiz();route();
+</script></body></html>
